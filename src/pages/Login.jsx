@@ -38,6 +38,10 @@ const Login = () => {
         setUserData(userInfo)
         setIsUserAuthenticated(true)
 
+        document.cookie = `userData=${encodeURIComponent(JSON.stringify(userInfo))}; path=/; max-age=86400`;
+        document.cookie = `isUserAuthenticated=true; path=/; max-age=86400`;
+
+
         toast.success("Login Successful!")
         return navigate('/')
       }
