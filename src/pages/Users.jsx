@@ -36,6 +36,9 @@ const Users = () => {
 
     e.preventDefault()
     try {
+      if (!emailRef.current.value.includes('@gmail.com')) {
+        return toast.error('Please use a valid Gmail address.')
+      }
       const usersRef = collection(db, "users");
       const q = query(usersRef, where("email", "==", emailRef?.current?.value));
       const querySnapshot = await getDocs(q);
@@ -210,8 +213,8 @@ const Users = () => {
               <input
                 type="email"
                 ref={emailRef}
-                placeholder="Enter your email"
-                className="flex-1 outline-none bg-transparent text-gray-700"
+                placeholder="Email: 01@gmail.com"
+                className="flex-1 outline-none bg-transparent placeholder:text-gray-600 text-gray-700"
                 required
               />
             </div>

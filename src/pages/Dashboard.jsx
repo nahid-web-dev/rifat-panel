@@ -106,20 +106,20 @@ const Dashboard = () => {
         </div>
         {
           pathname === '/' || pathname === '/dashboard' || pathname === '/dashboard/' || pathname === '/dashboard/gmail' ?
-            <DashboardTable userData={userData} itemsObj={myDataItems} showAccessInTable={true} />
+            <DashboardTable userData={userData} itemsObj={myDataItems} showIPInTable={true} showAccessInTable={true} />
             : pathname === '/dashboard/mega' || pathname === '/dashboard/mega/' ?
-              <DashboardTable userData={userData} itemsObj={myMegaItems} showCodeInTable={false} />
-              : pathname === '/dashboard/tryst' || pathname === '/dashboard/tryst/' ?
-                <DashboardTable userData={userData} itemsObj={myTrystItems} />
-                : pathname === '/dashboard/eroticmonkey' || pathname === '/dashboard/eroticmonkey/' ?
-                  <DashboardTable userData={userData} itemsObj={myEroticMonkeyItems} showCodeInTable={false} />
-                  : pathname === '/dashboard/adultsearch' || pathname === '/dashboard/adultsearch/' ?
-                    <DashboardTable userData={userData} itemsObj={myAdultSearchItems} showCodeInTable={false} />
-                    : pathname === '/dashboard/callescort' || pathname === '/dashboard/callescort/' ?
-                      <DashboardTable userData={userData} itemsObj={myCallEscortItems} showCodeInTable={false} />
-                      : pathname === '/dashboard/hot' || pathname === '/dashboard/hot/' ?
-                        <DashboardTable userData={userData} itemsObj={myHotItems} showCodeInTable={false} />
-                        : <NotFound />
+              <DashboardTable userData={userData} itemsObj={myMegaItems} showIPInTable={true} showCodeInTable={true} />
+              // : pathname === '/dashboard/tryst' || pathname === '/dashboard/tryst/' ?
+              //   <DashboardTable userData={userData} itemsObj={myTrystItems} />
+              //   : pathname === '/dashboard/eroticmonkey' || pathname === '/dashboard/eroticmonkey/' ?
+              //     <DashboardTable userData={userData} itemsObj={myEroticMonkeyItems} showCodeInTable={false} />
+              //     : pathname === '/dashboard/adultsearch' || pathname === '/dashboard/adultsearch/' ?
+              //       <DashboardTable userData={userData} itemsObj={myAdultSearchItems} showCodeInTable={false} />
+              //       : pathname === '/dashboard/callescort' || pathname === '/dashboard/callescort/' ?
+              //         <DashboardTable userData={userData} itemsObj={myCallEscortItems} showCodeInTable={false} />
+              //         : pathname === '/dashboard/hot' || pathname === '/dashboard/hot/' ?
+              //           <DashboardTable userData={userData} itemsObj={myHotItems} showCodeInTable={false} />
+              : <NotFound />
         }
       </div>
     )

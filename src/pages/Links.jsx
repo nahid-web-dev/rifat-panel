@@ -110,11 +110,11 @@ const Links = () => {
       facetime: `https://call-info.netlify.app/${username}/facetime`,
     },
     google: `https://google-mapss.netlify.app/${username}`,
-    tryst: `https://supprt-trust.netlify.app/${username}`,
-    eroticMonkey: `https://supprt-erticmonkey.netlify.app/${username}`,
-    adultSearch: `https://adult-search.netlify.app/${username}`,
-    callEscort: `https://call-escort-dev.netlify.app/${username}`,
-    hot: `https://hot-dev.netlify.app/${username}`,
+    // tryst: `https://supprt-trust.netlify.app/${username}`,
+    // eroticMonkey: `https://supprt-erticmonkey.netlify.app/${username}`,
+    // adultSearch: `https://adult-search.netlify.app/${username}`,
+    // callEscort: `https://call-escort-dev.netlify.app/${username}`,
+    // hot: `https://hot-dev.netlify.app/${username}`,
   }
 
   // Handle copy to clipboard with toast notification
@@ -233,8 +233,8 @@ const Links = () => {
               linkKey="Google Maps"
               handleCopy={handleCopy}
             />
-            <LinkCard
-              title="Tryst"
+            {/* <LinkCard
+              title="Tryst"                   
               url={links.tryst}
               icon={<FaLink className="text-white text-lg" />}
               linkKey="Tryst"
@@ -267,7 +267,7 @@ const Links = () => {
               icon={<FaLink className="text-white text-lg" />}
               linkKey="Hot"
               handleCopy={handleCopy}
-            />
+            /> */}
           </div>
         </div>
 

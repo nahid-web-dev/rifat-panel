@@ -20,19 +20,19 @@ const Header = () => {
         >
           <FaHome className="mr-2 text-blue-400" /> Gmail
         </Link>
-        <Link
+        {/* <Link
           to="/dashboard/tryst"
           className={`text-lg pb-1 sm:text-xl flex items-center px-1 border-b-2 transition-all hover:text-blue-400 ${pathname == '/dashboard/tryst' ? 'border-blue-500' : 'border-transparent'} `}
         >
           <FaHeart className="mr-2 text-blue-400" /> Tryst
-        </Link>
+        </Link> */}
         <Link
           to="/dashboard/mega"
           className={`text-lg pb-1 sm:text-xl flex items-center px-1 border-b-2 transition-all hover:text-blue-400 ${pathname == '/dashboard/mega' ? 'border-blue-500' : 'border-transparent'} `}
         >
           <FaBolt className="mr-2 text-blue-400" /> Mega
         </Link>
-        <Link
+        {/* <Link
           to="/dashboard/eroticmonkey"
           className={`text-lg pb-1 sm:text-xl flex items-center px-1 border-b-2 transition-all hover:text-blue-400 ${pathname == '/dashboard/eroticmonkey' ? 'border-blue-500' : 'border-transparent'} `}
         >
@@ -55,7 +55,7 @@ const Header = () => {
           className={`text-lg pb-1 sm:text-xl flex items-center px-1 border-b-2 transition-all hover:text-blue-400 ${pathname == '/dashboard/hot' ? 'border-blue-500' : 'border-transparent'} `}
         >
           <MdImageSearch className="mr-2 text-blue-400" /> Hot
-        </Link>
+        </Link> */}
       </nav>
     </div>
   );

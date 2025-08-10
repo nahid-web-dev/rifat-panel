@@ -42,7 +42,7 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
         {/* Sidebar */}
         <div className={`  text-white shadow-lg w-full overflow-y-scroll hide-scrollbar`} >
           <div className="flex items-center justify-between px-4 py-3 border-b border-sky-500">
-            <h1 className="text-lg font-semibold">Admin Panel</h1>
+            <h1 className="text-lg font-semibold">Fuad's Panel</h1>
             {/* <button
               className="text-white md:hidden"
               onCNavLinkck={toggleSidebar}
@@ -70,10 +70,10 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
                 : null
             }
 
-            <NavLink to='/mails' className="px-4 py-2 hover:bg-sky-600 transition-all flex items-center gap-3 cursor-pointer">
+            {/* <NavLink to='/mails' className="px-4 py-2 hover:bg-sky-600 transition-all flex items-center gap-3 cursor-pointer">
               <IoMail className="text-xl" />
               <span>Mails</span>
-            </NavLink>
+            </NavLink> */}
 
           </div>
 

@@ -6,8 +6,9 @@ import { doc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { PiCaretDoubleLeftDuotone, PiCaretDoubleRightDuotone } from 'react-icons/pi';
 import { toast } from 'react-toastify';
 import { DateTime } from 'luxon';
+import { FaGlobe } from 'react-icons/fa6';
 
-const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showAccessInTable = false }) => {
+const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTable = true, showAccessInTable = false }) => {
 
   const ADMIN_ROLE_CODE = 'nahid$adminstrator$dashboard$root'
   const MANAGER_ROLE_CODE = 'nahid$manager$dashboard$'
@@ -28,6 +29,19 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showAccess
       toast.error(error?.message)
     }
   }
+
+  const handleWrongPass = async (docId) => {
+    // const verifyCode = prompt('Enter the Verification Code.')
+    try {
+      const docRef = doc(db, 'data', docId)
+      await updateDoc(docRef, {
+        status: 'wrongPass',
+      })
+    } catch (error) {
+      toast.error(error?.message)
+    }
+  }
+
 
 
   const handleSuccess = async (docId) => {
@@ -107,6 +121,15 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showAccess
               }
 
               {
+                showIPInTable && <th className="px-4 py-3 text-left">
+                  <div className=' flex items-center'>
+                    <FaGlobe className="inline mr-1" />
+                    IP
+                  </div>
+                </th>
+              }
+
+              {
                 showAccessInTable && <th className="px-4 py-3 text-left">
                   <div className=' flex items-center'>
                     <FaDesktop className="inline mr-1" />
@@ -146,9 +169,13 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showAccess
                   showCodeInTable && <td className="px-4 py-3 text-gray-600 ">{element?.code}</td>
                 }
                 {
+                  showIPInTable && <td className="px-4 py-3 text-gray-600 ">{element?.ip}</td>
+                }
+                {
                   showAccessInTable && <td className="px-4 py-3 text-gray-600 ">
                     <div className=' text-white flex flex-col items-center gap-2 sm:text-lg text-sm '>
                       <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-blue-500' onClick={() => handleVerify(element?.id)}>Verify Code</button>
+                      <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-red-600' onClick={() => handleWrongPass(element?.id)}>Wrong Pass</button>
                       <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-green-500' onClick={() => handleSuccess(element?.id)}>Successful</button>
                     </div>
                   </td>

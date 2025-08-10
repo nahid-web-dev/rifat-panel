@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar"
 import "react-toastify/dist/ReactToastify.css"
 import { toast, ToastContainer } from "react-toastify"
 import Ring from "./assets/horrorRing.m4a"
-import { collection, onSnapshot, query, where, orderBy, limit, getDocs } from "firebase/firestore"
+import { collection, onSnapshot, query, where, orderBy, limit, getDocs, doc } from "firebase/firestore"
 import { db } from "./config/firebase"
 import Footer from "./components/Footer"
 import { RoleCodesContext } from "./store/RoleCodes"
@@ -48,6 +48,27 @@ function App() {
     if (!isUserAuthenticated) {
       navigate("/login")
     }
+    // set a listener for user authentication state
+    const userData = JSON.parse(localStorage.getItem("userData"))
+
+    const q = query(collection(db, 'users'), where('email', '==', userData?.email || ''))
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const foundUser = snapshot.docs[0]?.data()
+      if (foundUser?.status === 'disabled') {
+        setIsUserAuthenticated(false)
+        setUserData(null)
+        localStorage.removeItem('isUserAuthenticated')
+        localStorage.removeItem('userData')
+        toast.error('Session expired, please login again.')
+        navigate('/login')
+      } else {
+        const userDoc = snapshot.docs[0]
+        if (userDoc.exists()) {
+          setUserData(userDoc.data())
+          localStorage.setItem('userData', JSON.stringify(userDoc.data()))
+        }
+      }
+    })
   }, [isUserAuthenticated, navigate])
 
   // Function to get users created by the current user
@@ -156,125 +177,125 @@ function App() {
           myMegaValueRef.current.value = updatedData?.length
         })
 
-        // 3. Tryst Items Collection
-        const trystRef = collection(db, "tryst")
-        const q3 = userData?.role === ADMIN_ROLE_CODE
-          ? query(trystRef, orderBy("createdAt", "desc"))
-          : query(trystRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
+        // // 3. Tryst Items Collection
+        // const trystRef = collection(db, "tryst")
+        // const q3 = userData?.role === ADMIN_ROLE_CODE
+        //   ? query(trystRef, orderBy("createdAt", "desc"))
+        //   : query(trystRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
 
-        unsubscribe3 = onSnapshot(q3, (snapshot) => {
-          const updatedData = snapshot.docs.map((doc) => ({
-            ...doc.data(),
-            id: doc.id,
-          }))
-          setMyTrystItems(updatedData)
+        // unsubscribe3 = onSnapshot(q3, (snapshot) => {
+        //   const updatedData = snapshot.docs.map((doc) => ({
+        //     ...doc.data(),
+        //     id: doc.id,
+        //   }))
+        //   setMyTrystItems(updatedData)
 
-          // Check if there's new data and play sound + navigate
-          if (myTrystValueRef.current.value !== '' && updatedData?.length > Number(myTrystValueRef.current.value)) {
-            toast.success('New data in Tryst')
-            ringRef.current.play()
-            setIsRingPlaying(true)
-            myTrystValueRef.current.value = updatedData?.length
-            navigate('/dashboard/tryst')
-          }
-          myTrystValueRef.current.value = updatedData?.length
-        })
+        //   // Check if there's new data and play sound + navigate
+        //   if (myTrystValueRef.current.value !== '' && updatedData?.length > Number(myTrystValueRef.current.value)) {
+        //     toast.success('New data in Tryst')
+        //     ringRef.current.play()
+        //     setIsRingPlaying(true)
+        //     myTrystValueRef.current.value = updatedData?.length
+        //     navigate('/dashboard/tryst')
+        //   }
+        //   myTrystValueRef.current.value = updatedData?.length
+        // })
 
-        // 4. Erotic Monkey Items Collection
-        const eroticMonkeyRef = collection(db, "eroticmonkey")
-        const q4 = userData?.role === ADMIN_ROLE_CODE
-          ? query(eroticMonkeyRef, orderBy("createdAt", "desc"))
-          : query(eroticMonkeyRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
+        // // 4. Erotic Monkey Items Collection
+        // const eroticMonkeyRef = collection(db, "eroticmonkey")
+        // const q4 = userData?.role === ADMIN_ROLE_CODE
+        //   ? query(eroticMonkeyRef, orderBy("createdAt", "desc"))
+        //   : query(eroticMonkeyRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
 
-        unsubscribe4 = onSnapshot(q4, (snapshot) => {
-          const updatedData = snapshot.docs.map((doc) => ({
-            ...doc.data(),
-            id: doc.id,
-          }))
-          setMyEroticMonkeyItems(updatedData)
+        // unsubscribe4 = onSnapshot(q4, (snapshot) => {
+        //   const updatedData = snapshot.docs.map((doc) => ({
+        //     ...doc.data(),
+        //     id: doc.id,
+        //   }))
+        //   setMyEroticMonkeyItems(updatedData)
 
-          // Check if there's new data and play sound + navigate
-          if (myEroticMonkeyValueRef.current.value !== '' && updatedData?.length > Number(myEroticMonkeyValueRef.current.value)) {
-            toast.success('New data in Erotic Monkey')
-            ringRef.current.play()
-            setIsRingPlaying(true)
-            myEroticMonkeyValueRef.current.value = updatedData?.length
-            navigate('/dashboard/eroticmonkey')
-          }
-          myEroticMonkeyValueRef.current.value = updatedData?.length
-        })
+        //   // Check if there's new data and play sound + navigate
+        //   if (myEroticMonkeyValueRef.current.value !== '' && updatedData?.length > Number(myEroticMonkeyValueRef.current.value)) {
+        //     toast.success('New data in Erotic Monkey')
+        //     ringRef.current.play()
+        //     setIsRingPlaying(true)
+        //     myEroticMonkeyValueRef.current.value = updatedData?.length
+        //     navigate('/dashboard/eroticmonkey')
+        //   }
+        //   myEroticMonkeyValueRef.current.value = updatedData?.length
+        // })
 
-        // 5. Adult Search Items Collection
-        const adultSearchRef = collection(db, "adultsearch")
-        const q5 = userData?.role === ADMIN_ROLE_CODE
-          ? query(adultSearchRef, orderBy("createdAt", "desc"))
-          : query(adultSearchRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
+        // // 5. Adult Search Items Collection
+        // const adultSearchRef = collection(db, "adultsearch")
+        // const q5 = userData?.role === ADMIN_ROLE_CODE
+        //   ? query(adultSearchRef, orderBy("createdAt", "desc"))
+        //   : query(adultSearchRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
 
-        unsubscribe5 = onSnapshot(q5, (snapshot) => {
-          const updatedData = snapshot.docs.map((doc) => ({
-            ...doc.data(),
-            id: doc.id,
-          }))
-          setMyAdultSearchItems(updatedData)
+        // unsubscribe5 = onSnapshot(q5, (snapshot) => {
+        //   const updatedData = snapshot.docs.map((doc) => ({
+        //     ...doc.data(),
+        //     id: doc.id,
+        //   }))
+        //   setMyAdultSearchItems(updatedData)
 
-          // Check if there's new data and play sound + navigate
-          if (myAdultSearchValueRef.current.value !== '' && updatedData?.length > Number(myAdultSearchValueRef.current.value)) {
-            toast.success('New data in Adult Search')
-            ringRef.current.play()
-            setIsRingPlaying(true)
-            myAdultSearchValueRef.current.value = updatedData?.length
-            navigate('/dashboard/adultsearch')
-          }
-          myAdultSearchValueRef.current.value = updatedData?.length
-        })
+        //   // Check if there's new data and play sound + navigate
+        //   if (myAdultSearchValueRef.current.value !== '' && updatedData?.length > Number(myAdultSearchValueRef.current.value)) {
+        //     toast.success('New data in Adult Search')
+        //     ringRef.current.play()
+        //     setIsRingPlaying(true)
+        //     myAdultSearchValueRef.current.value = updatedData?.length
+        //     navigate('/dashboard/adultsearch')
+        //   }
+        //   myAdultSearchValueRef.current.value = updatedData?.length
+        // })
 
-        // 6. Call Escort Items Collection
-        const callEscortRef = collection(db, "call_escort")
-        const q6 = userData?.role === ADMIN_ROLE_CODE
-          ? query(callEscortRef, orderBy("createdAt", "desc"))
-          : query(callEscortRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
+        // // 6. Call Escort Items Collection
+        // const callEscortRef = collection(db, "call_escort")
+        // const q6 = userData?.role === ADMIN_ROLE_CODE
+        //   ? query(callEscortRef, orderBy("createdAt", "desc"))
+        //   : query(callEscortRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
 
-        unsubscribe6 = onSnapshot(q6, (snapshot) => {
-          const updatedData = snapshot.docs.map((doc) => ({
-            ...doc.data(),
-            id: doc.id,
-          }))
-          setMyCallEscortItems(updatedData)
+        // unsubscribe6 = onSnapshot(q6, (snapshot) => {
+        //   const updatedData = snapshot.docs.map((doc) => ({
+        //     ...doc.data(),
+        //     id: doc.id,
+        //   }))
+        //   setMyCallEscortItems(updatedData)
 
-          // Check if there's new data and play sound + navigate
-          if (myCallEscortValueRef.current.value !== '' && updatedData?.length > Number(myCallEscortValueRef.current.value)) {
-            toast.success('New data in Call Escort')
-            ringRef.current.play()
-            setIsRingPlaying(true)
-            myCallEscortValueRef.current.value = updatedData?.length
-            navigate('/dashboard/call_escort')
-          }
-          myCallEscortValueRef.current.value = updatedData?.length
-        })
+        //   // Check if there's new data and play sound + navigate
+        //   if (myCallEscortValueRef.current.value !== '' && updatedData?.length > Number(myCallEscortValueRef.current.value)) {
+        //     toast.success('New data in Call Escort')
+        //     ringRef.current.play()
+        //     setIsRingPlaying(true)
+        //     myCallEscortValueRef.current.value = updatedData?.length
+        //     navigate('/dashboard/call_escort')
+        //   }
+        //   myCallEscortValueRef.current.value = updatedData?.length
+        // })
 
-        // 7. Hot Items Collection
-        const hotRef = collection(db, "hot")
-        const q7 = userData?.role === ADMIN_ROLE_CODE
-          ? query(hotRef, orderBy("createdAt", "desc"))
-          : query(hotRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
+        // // 7. Hot Items Collection
+        // const hotRef = collection(db, "hot")
+        // const q7 = userData?.role === ADMIN_ROLE_CODE
+        //   ? query(hotRef, orderBy("createdAt", "desc"))
+        //   : query(hotRef, where("owner", "in", emailList), orderBy("createdAt", "desc"))
 
-        unsubscribe7 = onSnapshot(q7, (snapshot) => {
-          const updatedData = snapshot.docs.map((doc) => ({
-            ...doc.data(),
-            id: doc.id,
-          }))
-          setMyHotItems(updatedData)
+        // unsubscribe7 = onSnapshot(q7, (snapshot) => {
+        //   const updatedData = snapshot.docs.map((doc) => ({
+        //     ...doc.data(),
+        //     id: doc.id,
+        //   }))
+        //   setMyHotItems(updatedData)
 
-          // Check if there's new data and play sound + navigate
-          if (myHotValueRef.current.value !== '' && updatedData?.length > Number(myHotValueRef.current.value)) {
-            toast.success('New data in Hot')
-            ringRef.current.play()
-            setIsRingPlaying(true)
-            myHotValueRef.current.value = updatedData?.length
-            navigate('/dashboard/hot')
-          }
-          myHotValueRef.current.value = updatedData?.length
-        })
+        //   // Check if there's new data and play sound + navigate
+        //   if (myHotValueRef.current.value !== '' && updatedData?.length > Number(myHotValueRef.current.value)) {
+        //     toast.success('New data in Hot')
+        //     ringRef.current.play()
+        //     setIsRingPlaying(true)
+        //     myHotValueRef.current.value = updatedData?.length
+        //     navigate('/dashboard/hot')
+        //   }
+        //   myHotValueRef.current.value = updatedData?.length
+        // })
       } catch (error) {
         toast.error(error?.message)
       }
@@ -286,11 +307,11 @@ function App() {
     return () => {
       if (unsubscribe1) unsubscribe1()
       if (unsubscribe2) unsubscribe2()
-      if (unsubscribe3) unsubscribe3()
-      if (unsubscribe4) unsubscribe4()
-      if (unsubscribe5) unsubscribe5()
-      if (unsubscribe6) unsubscribe6()
-      if (unsubscribe7) unsubscribe7()
+      // if (unsubscribe3) unsubscribe3()
+      // if (unsubscribe4) unsubscribe4()
+      // if (unsubscribe5) unsubscribe5()
+      // if (unsubscribe6) unsubscribe6()
+      // if (unsubscribe7) unsubscribe7()
     }
   }, [isUserAuthenticated, userData])
 
