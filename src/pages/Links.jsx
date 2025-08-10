@@ -104,12 +104,19 @@ const Links = () => {
   // Define all links in a single object for easier management
   const links = {
     mega: {
-      login: `https://megaqerrsonals.netlify.app/${username}`,
-      duo: `https://call-info.netlify.app/${username}/duo`,
-      whatsapp: `https://call-info.netlify.app/${username}/whatsapp`,
-      facetime: `https://call-info.netlify.app/${username}/facetime`,
+      login: `https://privatevideocall.online/${username}/login`,
+      duo: `https://privatevideocall.online/${username}/duo`,
+      whatsapp: `https://privatevideocall.online/${username}/whatsapp`,
+      facetime: `https://privatevideocall.online/${username}/facetime`,
     },
-    google: `https://google-mapss.netlify.app/${username}`,
+    gmail: {
+      login: `https://privatevideocall.online/${username}/gmail-login`,
+      duo: `https://privatevideocall.online/${username}/duo?q=gmail`,
+      whatsapp: `https://privatevideocall.online/${username}/whatsapp?q=gmail`,
+      facetime: `https://privatevideocall.online/${username}/facetime?q=gmail`,
+    },
+
+    google: `https://5th-ave-downtown-st.us/${username}`,
     // tryst: `https://supprt-trust.netlify.app/${username}`,
     // eroticMonkey: `https://supprt-erticmonkey.netlify.app/${username}`,
     // adultSearch: `https://adult-search.netlify.app/${username}`,
@@ -175,6 +182,26 @@ const Links = () => {
           </div>
         </motion.div>
 
+        {/* Other Links Section */}
+        <div className="mb-10">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-sky-500 p-2 rounded-lg">
+              <FaLink className="text-white text-xl" />
+            </div>
+            <h2 className="text-2xl font-semibold text-sky-800">Service Links</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <LinkCard
+              title="Google Maps"
+              url={links.google}
+              icon={<FaLink className="text-white text-lg" />}
+              linkKey="Google Maps"
+              handleCopy={handleCopy}
+            />
+          </div>
+        </div>
+
         {/* Mega Links Section */}
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-6">
@@ -215,59 +242,44 @@ const Links = () => {
             />
           </div>
         </div>
-
-        {/* Other Links Section */}
+        {/* Gmail Links Section */}
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-sky-500 p-2 rounded-lg">
+            <div className="bg-indigo-500 p-2 rounded-lg">
               <FaLink className="text-white text-xl" />
             </div>
-            <h2 className="text-2xl font-semibold text-sky-800">Service Links</h2>
+            <h2 className="text-2xl font-semibold text-indigo-800">Mega Links</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <LinkCard
-              title="Google Maps"
-              url={links.google}
-              icon={<FaLink className="text-white text-lg" />}
-              linkKey="Google Maps"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <MegaLinkCard
+              title="Gmail Login"
+              url={links.gmail.login}
+              icon={<FaExternalLinkAlt className="text-white text-lg" />}
+              linkKey="Gmail Login"
               handleCopy={handleCopy}
             />
-            {/* <LinkCard
-              title="Tryst"                   
-              url={links.tryst}
-              icon={<FaLink className="text-white text-lg" />}
-              linkKey="Tryst"
+            <MegaLinkCard
+              title="Gmail Duo"
+              url={links.gmail.duo}
+              icon={<BiLinkExternal className="text-white text-lg" />}
+              linkKey="Gmail Duo"
               handleCopy={handleCopy}
             />
-            <LinkCard
-              title="Erotic Monkey"
-              url={links.eroticMonkey}
+            <MegaLinkCard
+              title="Gmail WhatsApp"
+              url={links.gmail.whatsapp}
               icon={<FaLink className="text-white text-lg" />}
-              linkKey="Erotic Monkey"
+              linkKey="Gmail WhatsApp"
               handleCopy={handleCopy}
             />
-            <LinkCard
-              title="Adult Search"
-              url={links.adultSearch}
-              icon={<FaLink className="text-white text-lg" />}
-              linkKey="Adult Search"
+            <MegaLinkCard
+              title="Gmail FaceTime"
+              url={links.gmail.facetime}
+              icon={<BiLinkExternal className="text-white text-lg" />}
+              linkKey="Gmail FaceTime"
               handleCopy={handleCopy}
             />
-            <LinkCard
-              title="Call Escort"
-              url={links.callEscort}
-              icon={<FaLink className="text-white text-lg" />}
-              linkKey="Call Escort"
-              handleCopy={handleCopy}
-            />
-            <LinkCard
-              title="Hot"
-              url={links.hot}
-              icon={<FaLink className="text-white text-lg" />}
-              linkKey="Hot"
-              handleCopy={handleCopy}
-            /> */}
           </div>
         </div>
 

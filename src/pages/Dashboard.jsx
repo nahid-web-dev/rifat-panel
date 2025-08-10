@@ -4,7 +4,7 @@ import Header from '../components/Header'
 import DashboardTable from '../components/DashboardTable'
 import NotFound from './NotFound'
 import { RoleCodesContext } from '../store/RoleCodes'
-import { onSnapshot, collection, query, where } from 'firebase/firestore'
+import { onSnapshot, collection, query, where, doc, writeBatch } from 'firebase/firestore'
 import { db } from '../config/firebase';
 import { DateTime } from 'luxon'
 import { FaMousePointer } from 'react-icons/fa'
@@ -25,6 +25,9 @@ const Dashboard = () => {
     myCallEscortItems,
     myHotItems
   } = useOutletContext()
+
+  console.log(myDataItems)
+  console.log(myMegaItems)
 
   const [yesterdayClicks, setYesterdayClicks] = useState(null)
   const [todayClicks, setTodayClicks] = useState(null)

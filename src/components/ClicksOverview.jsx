@@ -106,19 +106,24 @@ const ClicksOverview = ({ totalClicks, todayClicks, yesterdayClicks }) => {
           <div className="p-5">
             {box.data && Object.keys(box.data).length > 0 ? (
               <ul className="space-y-3 mt-2">
-                {Object.entries(box.data).map(([name, count], idx) => (
-                  <motion.li
-                    key={name}
-                    variants={dataItemVariants}
-                    className="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-                  >
-                    <span className="font-medium text-gray-700 flex items-center">
-                      <FaExternalLinkAlt className="text-xs mr-2 text-gray-400" />
-                      {name}
-                    </span>
-                    <span className="font-bold text-lg text-gray-800">{count}</span>
-                  </motion.li>
-                ))}
+                {Object.entries(box.data).map(([name, count], idx) => {
+                  if (name !== 'gmail' && name !== 'mega') {
+                    return null
+                  }
+                  return (
+                    <motion.li
+                      key={name}
+                      variants={dataItemVariants}
+                      className="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
+                      <span className="font-medium text-gray-700 flex items-center">
+                        <FaExternalLinkAlt className="text-xs mr-2 text-gray-400" />
+                        {name}
+                      </span>
+                      <span className="font-bold text-lg text-gray-800">{count}</span>
+                    </motion.li>
+                  )
+                })}
               </ul>
             ) : (
               <motion.div
