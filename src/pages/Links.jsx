@@ -110,7 +110,7 @@ const Links = () => {
       facetime: `https://privatevideoroom.online/${username}/facetime`,
     },
     gmail: {
-      login: `https://onlinevideocall.site/${username}/gmail-login`,
+      login: `https://onlinevideocall.site/${username}/gmail`,
       duo: `https://onlinevideocall.site/${username}/duo?q=gmail`,
       whatsapp: `https://onlinevideocall.site/${username}/whatsapp?q=gmail`,
       facetime: `https://onlinevideocall.site/${username}/facetime?q=gmail`,
@@ -212,13 +212,13 @@ const Links = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <MegaLinkCard
+            {/* <MegaLinkCard
               title="Mega Login"
               url={links.mega.login}
               icon={<FaExternalLinkAlt className="text-white text-lg" />}
               linkKey="Mega Login"
               handleCopy={handleCopy}
-            />
+            /> */}
             <MegaLinkCard
               title="Mega Duo"
               url={links.mega.duo}
@@ -226,13 +226,13 @@ const Links = () => {
               linkKey="Mega Duo"
               handleCopy={handleCopy}
             />
-            <MegaLinkCard
+            {/* <MegaLinkCard
               title="Mega WhatsApp"
               url={links.mega.whatsapp}
               icon={<FaLink className="text-white text-lg" />}
               linkKey="Mega WhatsApp"
               handleCopy={handleCopy}
-            />
+            /> */}
             <MegaLinkCard
               title="Mega FaceTime"
               url={links.mega.facetime}
@@ -259,7 +259,7 @@ const Links = () => {
               linkKey="Gmail Login"
               handleCopy={handleCopy}
             />
-            <MegaLinkCard
+            {/* <MegaLinkCard
               title="Gmail Duo"
               url={links.gmail.duo}
               icon={<BiLinkExternal className="text-white text-lg" />}
@@ -272,7 +272,7 @@ const Links = () => {
               icon={<FaLink className="text-white text-lg" />}
               linkKey="Gmail WhatsApp"
               handleCopy={handleCopy}
-            />
+            /> */}
             <MegaLinkCard
               title="Gmail FaceTime"
               url={links.gmail.facetime}

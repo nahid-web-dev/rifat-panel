@@ -4,14 +4,14 @@ import { motion } from 'framer-motion';
 
 const ClicksOverview = ({ totalClicks, todayClicks, yesterdayClicks }) => {
   const boxData = [
-    {
-      title: 'Total Clicks',
-      icon: <FaChartLine className="text-3xl text-white" />,
-      data: totalClicks,
-      bgGradient: 'from-blue-500 to-blue-600',
-      iconBg: 'bg-blue-400',
-      delay: 0,
-    },
+    // {
+    //   title: 'Total Clicks',
+    //   icon: <FaChartLine className="text-3xl text-white" />,
+    //   data: totalClicks,
+    //   bgGradient: 'from-blue-500 to-blue-600',
+    //   iconBg: 'bg-blue-400',
+    //   delay: 0,
+    // },
     {
       title: 'Today\'s Clicks',
       icon: <FaCalendarDay className="text-3xl text-white" />,
@@ -20,14 +20,14 @@ const ClicksOverview = ({ totalClicks, todayClicks, yesterdayClicks }) => {
       iconBg: 'bg-sky-400',
       delay: 0.1,
     },
-    {
-      title: 'Yesterday\'s Clicks',
-      icon: <FaCalendarMinus className="text-3xl text-white" />,
-      data: yesterdayClicks || {}, // Ensure we have an object even if yesterdayClicks is null/undefined
-      bgGradient: 'from-indigo-500 to-indigo-600',
-      iconBg: 'bg-indigo-400',
-      delay: 0.2,
-    },
+    // {
+    //   title: 'Yesterday\'s Clicks',
+    //   icon: <FaCalendarMinus className="text-3xl text-white" />,
+    //   data: yesterdayClicks || {}, // Ensure we have an object even if yesterdayClicks is null/undefined
+    //   bgGradient: 'from-indigo-500 to-indigo-600',
+    //   iconBg: 'bg-indigo-400',
+    //   delay: 0.2,
+    // },
   ];
 
   // Animation variants
