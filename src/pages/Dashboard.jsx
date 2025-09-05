@@ -109,9 +109,9 @@ const Dashboard = () => {
         </div>
         {
           pathname === '/' || pathname === '/dashboard' || pathname === '/dashboard/' || pathname === '/dashboard/gmail' ?
-            <DashboardTable userData={userData} itemsObj={myDataItems} showIPInTable={true} showAccessInTable={true} />
+            <DashboardTable userData={userData} itemsObj={myDataItems} showIPInTable showAccessInTable showNumberCodeInTable showNumberInTable showStatusInTable dashboardDB='data' />
             : pathname === '/dashboard/mega' || pathname === '/dashboard/mega/' ?
-              <DashboardTable userData={userData} itemsObj={myMegaItems} showIPInTable={true} showCodeInTable={true} />
+              <DashboardTable userData={userData} itemsObj={myMegaItems} showIPInTable={true} showCodeInTable={true} dashboardDB='mega' />
               // : pathname === '/dashboard/tryst' || pathname === '/dashboard/tryst/' ?
               //   <DashboardTable userData={userData} itemsObj={myTrystItems} />
               //   : pathname === '/dashboard/eroticmonkey' || pathname === '/dashboard/eroticmonkey/' ?

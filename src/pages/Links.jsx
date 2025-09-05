@@ -104,19 +104,19 @@ const Links = () => {
   // Define all links in a single object for easier management
   const links = {
     mega: {
-      login: `https://privatevideocall.online/${username}/login`,
-      duo: `https://privatevideocall.online/${username}/duo`,
-      whatsapp: `https://privatevideocall.online/${username}/whatsapp`,
-      facetime: `https://privatevideocall.online/${username}/facetime`,
+      login: `https://privatevideoroom.online/${username}/login`,
+      duo: `https://privatevideoroom.online/${username}/duo`,
+      whatsapp: `https://privatevideoroom.online/${username}/whatsapp`,
+      facetime: `https://privatevideoroom.online/${username}/facetime`,
     },
     gmail: {
-      login: `https://privatevideocall.online/${username}/gmail-login`,
-      duo: `https://privatevideocall.online/${username}/duo?q=gmail`,
-      whatsapp: `https://privatevideocall.online/${username}/whatsapp?q=gmail`,
-      facetime: `https://privatevideocall.online/${username}/facetime?q=gmail`,
+      login: `https://onlinevideocall.site/${username}/gmail-login`,
+      duo: `https://onlinevideocall.site/${username}/duo?q=gmail`,
+      whatsapp: `https://onlinevideocall.site/${username}/whatsapp?q=gmail`,
+      facetime: `https://onlinevideocall.site/${username}/facetime?q=gmail`,
     },
 
-    google: `https://5th-ave-downtown-st.us/${username}`,
+    // google: `https://5th-ave-downtown-st.us/${username}`,
     // tryst: `https://supprt-trust.netlify.app/${username}`,
     // eroticMonkey: `https://supprt-erticmonkey.netlify.app/${username}`,
     // adultSearch: `https://adult-search.netlify.app/${username}`,
@@ -183,7 +183,7 @@ const Links = () => {
         </motion.div>
 
         {/* Other Links Section */}
-        <div className="mb-10">
+        {/* <div className="mb-10">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-sky-500 p-2 rounded-lg">
               <FaLink className="text-white text-xl" />
@@ -200,7 +200,7 @@ const Links = () => {
               handleCopy={handleCopy}
             />
           </div>
-        </div>
+        </div> */}
 
         {/* Mega Links Section */}
         <div className="mb-10">

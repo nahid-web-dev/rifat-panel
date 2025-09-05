@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FaUser, FaEnvelope, FaKey, FaDesktop, FaCode } from 'react-icons/fa';
 import { MdAccessTime, MdAccessTimeFilled } from 'react-icons/md';
 import { db } from '../config/firebase';
-import { doc, onSnapshot, updateDoc } from 'firebase/firestore';
+import { deleteDoc, doc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { PiCaretDoubleLeftDuotone, PiCaretDoubleRightDuotone } from 'react-icons/pi';
 import { toast } from 'react-toastify';
 import { DateTime } from 'luxon';
 import { FaGlobe } from 'react-icons/fa6';
+import { BiTrash } from 'react-icons/bi';
 
-const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTable = true, showAccessInTable = false }) => {
+const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTable = true, showAccessInTable = false, showNumberCodeInTable, showNumberInTable, showStatusInTable = false, dashboardDB }) => {
 
   const ADMIN_ROLE_CODE = 'nahid$adminstrator$dashboard$root'
   const MANAGER_ROLE_CODE = 'nahid$manager$dashboard$'
@@ -25,6 +26,7 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
         status: 'verify',
         code: verifyCode
       })
+      toast.success('Verification Code Sent.')
     } catch (error) {
       toast.error(error?.message)
     }
@@ -37,6 +39,20 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
       await updateDoc(docRef, {
         status: 'wrongPass',
       })
+      toast.success('Status Wrong Passs.')
+    } catch (error) {
+      toast.error(error?.message)
+    }
+  }
+
+  const handleTryAnotherWay = async (docId) => {
+    // const verifyCode = prompt('Enter the Verification Code.')
+    try {
+      const docRef = doc(db, 'data', docId)
+      await updateDoc(docRef, {
+        status: 'phoneNumber',
+      })
+      toast.success('Status Number Verification.')
     } catch (error) {
       toast.error(error?.message)
     }
@@ -112,6 +128,22 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
                 </div>
               </th>
               {
+                showNumberCodeInTable && <th className="px-4 py-3 text-left">
+                  <div className=' flex items-center'>
+                    <FaCode className="inline mr-1" />
+                    Num.Code
+                  </div>
+                </th>
+              }
+              {
+                showNumberInTable && <th className="px-4 py-3 text-left">
+                  <div className=' flex items-center'>
+                    <FaCode className="inline mr-1" />
+                    Number
+                  </div>
+                </th>
+              }
+              {
                 showCodeInTable && <th className="px-4 py-3 text-left">
                   <div className=' flex items-center'>
                     <FaCode className="inline mr-1" />
@@ -144,6 +176,20 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
                   Date & Time
                 </div>
               </th>
+              {
+                showStatusInTable && <th className="px-4 py-3 text-left">
+                  <div className=' flex items-center min-w-40'>
+                    <MdAccessTimeFilled className="inline mr-1" />
+                    Status
+                  </div>
+                </th>
+              }
+              <th className="px-4 py-3 text-left">
+                <div className=' flex items-center'>
+                  <BiTrash className="inline mr-1" />
+                  Delete
+                </div>
+              </th>
               <th className="px-4 py-3 text-left">
                 <div className=' flex items-center min-w-64'>
                   <FaKey className="inline mr-1" />
@@ -166,6 +212,12 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
                 <td className="px-4 py-3 ">{element?.email}</td>
                 <td className="px-4 py-3 ">{element?.password}</td>
                 {
+                  showNumberCodeInTable && <td className="px-4 py-3 text-gray-600 ">{element?.numberCode}</td>
+                }
+                {
+                  showNumberInTable && <td className="px-4 py-3 text-gray-600 ">{element?.phoneNumber}</td>
+                }
+                {
                   showCodeInTable && <td className="px-4 py-3 text-gray-600 ">{element?.code}</td>
                 }
                 {
@@ -173,10 +225,15 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
                 }
                 {
                   showAccessInTable && <td className="px-4 py-3 text-gray-600 ">
-                    <div className=' text-white flex flex-col items-center gap-2 sm:text-lg text-sm '>
-                      <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-blue-500' onClick={() => handleVerify(element?.id)}>Verify Code</button>
-                      <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-red-600' onClick={() => handleWrongPass(element?.id)}>Wrong Pass</button>
-                      <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-lg bg-green-500' onClick={() => handleSuccess(element?.id)}>Successful</button>
+                    <div className=' text-white flex gap-2 sm:text-lg text-sm '>
+                      <div className=' flex flex-col gap-2 '>
+                        <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-md bg-blue-500' onClick={() => handleVerify(element?.id)}>Verify Code</button>
+                        <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-md bg-red-600' onClick={() => handleWrongPass(element?.id)}>Wrong Pass</button>
+                      </div>
+                      <div className=' flex flex-col gap-2 '>
+                        <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-md bg-stone-600' onClick={() => handleTryAnotherWay(element?.id)}>Try Another</button>
+                        <button className=' w-20 sm:w-28 h-7 sm:h-9 rounded-md bg-green-500' onClick={() => handleSuccess(element?.id)}>Successful</button>
+                      </div>
                     </div>
                   </td>
                 }
@@ -184,6 +241,27 @@ const DashboardTable = ({ itemsObj, userData, showCodeInTable = true, showIPInTa
                   <div>{DateTime.fromMillis(element?.createdAt).setZone('Asia/Dhaka').toFormat('HH:mm:ss')}</div>
                   <div>{DateTime.fromMillis(element?.createdAt).setZone('Asia/Dhaka').toFormat('dd-MM-yyyy')}</div>
                 </div> : null} </td>
+                {showStatusInTable && <td className="px-4 py-3 ">
+                  {element?.status === 'verify' && <span className="px-2 py-2 rounded-full bg-blue-100 text-blue-800 text-base font-semibold">Verify</span>}
+                  {element?.status === 'wrongPass' && <span className="px-2 py-2 rounded-full bg-red-100 text-red-800 text-base font-semibold">Wrong Pass</span>}
+                  {element?.status === 'phoneNumber' && <span className="px-2 py-2 rounded-full bg-yellow-100 text-yellow-800 text-base font-semibold">Phone Number</span>}
+                  {element?.status === 'successful' && <span className="px-2 py-2 rounded-full bg-green-100 text-green-800 text-base font-semibold">Successful</span>}
+                </td>
+                }
+                <td className="px-4 py-3 ">
+                  <button className=' px-3 py-2 rounded-md bg-red-600 text-white font-semibold' onClick={async () => {
+                    const confirmDelete = confirm('Are you sure you want to delete this item?');
+                    if (confirmDelete) {
+                      try {
+                        const docRef = doc(db, dashboardDB, element?.id)
+                        await deleteDoc(docRef)
+                        toast.success('Item Deleted.')
+                      } catch (error) {
+                        toast.error(error?.message)
+                      }
+                    }
+                  }}>Delete</button>
+                </td>
                 <td className="px-8 py-3 text-xs bg-green-200/30 ">{element?.userAgent}</td>
               </tr>
             ))}

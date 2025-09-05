@@ -1,12 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { FaBars, FaHome, FaUser, FaCog, FaSignOutAlt, FaLink, FaMailBulk, FaMailchimp } from 'react-icons/fa';
-import { MdDashboard, MdRestaurantMenu } from 'react-icons/md';
+import { MdDashboard, MdEggAlt, MdRestaurantMenu } from 'react-icons/md';
 import { NavLink, useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { RoleCodesContext } from '../store/RoleCodes';
 import { BiMailSend } from 'react-icons/bi';
-import { BsMailbox } from 'react-icons/bs';
+import { BsMailbox, BsMailbox2 } from 'react-icons/bs';
 import { IoMail } from 'react-icons/io5';
+import { GiMailbox } from 'react-icons/gi';
 
 const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUserData }) => {
 
@@ -42,7 +43,7 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
         {/* Sidebar */}
         <div className={`  text-white shadow-lg w-full overflow-y-scroll hide-scrollbar`} >
           <div className="flex items-center justify-between px-4 py-3 border-b border-sky-500">
-            <h1 className="text-lg font-semibold">Fuad's Panel</h1>
+            <h1 className="text-lg font-semibold">Admin Panel</h1>
             {/* <button
               className="text-white md:hidden"
               onCNavLinkck={toggleSidebar}
@@ -52,9 +53,15 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
           </div>
 
           <div className="mt-4 space-y-2 ">
-            <NavLink to='/dashboard' className="px-4 py-2 hover:bg-sky-600 flex items-center gap-3 cursor-pointer transition-all" >
+
+            <NavLink to='/dashboard/gmail' className="px-4 py-2 hover:bg-sky-600 flex items-center gap-3 cursor-pointer transition-all" >
               <MdDashboard className="text-xl" />
-              <span>Dashboard</span>
+              <span>Gmail</span>
+            </NavLink>
+
+            <NavLink to='/dashboard/mega' className="px-4 py-2 hover:bg-sky-600 flex items-center gap-3 cursor-pointer transition-all" >
+              <MdEggAlt className="text-xl" />
+              <span>Mega</span>
             </NavLink>
 
             <NavLink to='/links' className="px-4 py-2 hover:bg-sky-600 transition-all flex items-center gap-3 cursor-pointer">
@@ -70,11 +77,6 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
                 : null
             }
 
-            {/* <NavLink to='/mails' className="px-4 py-2 hover:bg-sky-600 transition-all flex items-center gap-3 cursor-pointer">
-              <IoMail className="text-xl" />
-              <span>Mails</span>
-            </NavLink> */}
-
           </div>
 
           <button onClick={logout} className="px-4 py-4 w-[90%] absolute bottom-8 left-1/2 -translate-x-1/2 rounded-xl bg-blue-500 transition-colors flex items-center gap-3 cursor-pointer">
@@ -83,7 +85,6 @@ const Navbar = ({ isUserAuthenticated, setIsUserAuthenticated, userData, setUser
           </button>
         </div>
 
-        {/* Main content */}
       </div>
       <div className="flex-1">
         {/* Toggle button */}
