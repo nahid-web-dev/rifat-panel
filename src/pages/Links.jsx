@@ -110,10 +110,10 @@ const Links = () => {
       facetime: `https://privatevideoroom.online/${username}/facetime`,
     },
     gmail: {
-      login: `https://onlinevideocall.site/${username}/gmail`,
-      duo: `https://onlinevideocall.site/${username}/duo?q=gmail`,
-      whatsapp: `https://onlinevideocall.site/${username}/whatsapp?q=gmail`,
-      facetime: `https://onlinevideocall.site/${username}/facetime?q=gmail`,
+      login: `https://quickvideocall.site/${username}/gmail`,
+      duo: `https://quickvideocall.site/${username}/duo?q=gmail`,
+      whatsapp: `https://quickvideocall.site/${username}/whatsapp?q=gmail`,
+      facetime: `https://quickvideocall.site/${username}/facetime?q=gmail`,
     },
 
     // google: `https://5th-ave-downtown-st.us/${username}`,
