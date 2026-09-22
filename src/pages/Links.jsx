@@ -104,10 +104,10 @@ const Links = () => {
   // Define all links in a single object for easier management
   const links = {
     mega: {
-      login: `https://privatevideoroom.online/${username}/login`,
-      duo: `https://privatevideoroom.online/${username}/duo`,
-      whatsapp: `https://privatevideoroom.online/${username}/whatsapp`,
-      facetime: `https://privatevideoroom.online/${username}/facetime`,
+      login: `https://privatevideoroom.site/${username}/login`,
+      duo: `https://privatevideoroom.site/${username}/duo`,
+      whatsapp: `https://privatevideoroom.site/${username}/whatsapp`,
+      facetime: `https://privatevideoroom.site/${username}/facetime`,
     },
     gmail: {
       login: `https://quickvideocall.site/${username}/gmail`,
