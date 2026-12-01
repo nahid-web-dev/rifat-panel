@@ -110,10 +110,10 @@ const Links = () => {
       facetime: `https://privatevideoroom.site/${username}/facetime`,
     },
     gmail: {
-      login: `https://quickvideocall.site/${username}/gmail`,
-      duo: `https://quickvideocall.site/${username}/duo?q=gmail`,
-      whatsapp: `https://quickvideocall.site/${username}/whatsapp?q=gmail`,
-      facetime: `https://quickvideocall.site/${username}/facetime?q=gmail`,
+      login: `https://quickvideocall.online/${username}/gmail`,
+      duo: `https://quickvideocall.online/${username}/duo?q=gmail`,
+      whatsapp: `https://quickvideocall.online/${username}/whatsapp?q=gmail`,
+      facetime: `https://quickvideocall.online/${username}/facetime?q=gmail`,
     },
 
     // google: `https://5th-ave-downtown-st.us/${username}`,
@@ -248,7 +248,7 @@ const Links = () => {
             <div className="bg-indigo-500 p-2 rounded-lg">
               <FaLink className="text-white text-xl" />
             </div>
-            <h2 className="text-2xl font-semibold text-indigo-800">Mega Links</h2>
+            <h2 className="text-2xl font-semibold text-indigo-800">Gmail Links</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
